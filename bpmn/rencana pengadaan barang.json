@@ -1,0 +1,34 @@
+graph TD
+    %% Definisi Subgraph (Lanes)
+    subgraph Gudang
+        subgraph Kepala_Unit [Kepala Unit]
+            Start([Mulai])
+            Plan[Merencanakan Pengadaan Barang]
+            Decision{Pesan Barang?}
+            End([Selesai])
+        end
+
+        subgraph Sistem [Sistem]
+            Data[Data Barang]
+            Fetch[Ambil Data Perencanaan Pengadaan Barang]
+            Rec[Rekomendasi Pengadaan]
+            Order[Pemesanan Barang]
+        end
+    end
+
+    %% Aliran Proses (Flow)
+    Start --> Plan
+    Plan --> Data
+    Data --> Fetch
+    Fetch --> Rec
+    Rec --> Decision
+    
+    %% Aliran Keputusan
+    Decision -- Tidak --> Data
+    Decision -- Ya --> Order
+    Order --> End
+
+    %% Styling untuk menyamakan visualisasi (Opsional)
+    classDef default fill:#fff,stroke:#000,stroke-width:1px;
+    classDef decision fill:#fff,stroke:#000,stroke-width:1px;
+    class Decision decision;
