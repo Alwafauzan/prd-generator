@@ -1,0 +1,11 @@
+{
+  "code": "A53",
+  "moduleName": "Admin — RBAC",
+  "cluster": "Control Panel",
+  "bpmnFile": null,
+  "mode": "developed (claude-code)",
+  "hasFlowchart": false,
+  "attachments": [],
+  "createdAt": "2026-06-18T17:24:00.127Z",
+  "updatedAt": "2026-06-18T17:39:50.279Z"
+}
